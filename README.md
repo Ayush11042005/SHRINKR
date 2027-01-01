@@ -56,15 +56,6 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 
 ---
 
-### 5. Link Not Found (404)
-
-<!-- Add your Link Not Found (404) section screenshot below -->
-![Link Not Found Screenshot](docs/screenshots/link-not-found.png)
-
-*Dedicated 404 screen displaying the missing short code, disconnected prism artwork, and a direct button back to Home.*
-
----
-
 ## Setup
 
 **Requirements:** Node.js **22.5+** (uses built-in `node:sqlite`, zero external npm install required).
