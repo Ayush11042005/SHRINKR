@@ -32,7 +32,7 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 ### 2. Result State
 
 <!-- Add your Result State section screenshot below -->
-![Result State Screenshot]()
+![Result State Screenshot](https://github.com/Ayush11042005/SHRINKR/blob/main/Screenshot%202027-01-01%20165349.png?raw=true)
 
 *Confirmation card showing the original URL, compressed short link, character reduction percentage, copy button, and redirect test action.*
 
