@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHRINKR — Long links, made small.</title>
+  <meta name="description" content="SHRINKR is a calm, developer-grade URL shortener built for speed and clarity. Paste any URL, shrink it in one click, and track real clicks with Link Pulse.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'background': '#0A0F1C',
+            'on-background': '#F1F5F9',
+            'surface': '#121A2B',
+            'on-surface': '#F1F5F9',
+            'surface-elevated': '#182338',
+            'on-surface-elevated': '#F1F5F9',
+            'surface-muted': '#0F1625',
+            'on-surface-muted': '#94A3B8',
+            'border': '#24304A',
+            'primary': '#7FB2F0',
+            'on-primary': '#0A0F1C',
+            'primary-hover': '#A0C9FF',
+            'on-primary-hover': '#0A0F1C',
+            'success': '#4ADE80',
+            'on-success': '#0A0F1C',
+            'success-container': '#0E2B1F',
+            'on-success-container': '#4ADE80',
+            'error': '#F87171',
+            'on-error': '#0A0F1C',
+            'error-container': '#2C1219',
+            'on-error-container': '#F87171',
+            'text-primary': '#F1F5F9',
+            'text-secondary': '#94A3B8',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '16px',
+            'lg': '24px',
+            'xl': '32px',
+            '2xl': '48px',
+            '3xl': '64px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.64px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.48px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.24px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.09px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+            'mono-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+            'mono-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body class="bg-background text-text-primary font-body min-h-screen flex flex-col antialiased selection:bg-primary/25 selection:text-text-primary">
+
+  <!-- Ambient Background Grid -->
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-md md:px-lg h-16 flex items-center justify-between gap-sm">
+      <a href="#home" data-nav="home" class="inline-flex items-center gap-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background group">
+        <span class="w-8 h-8 rounded bg-surface border border-border flex items-center justify-center text-primary group-hover:border-primary/60 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">compress</span>
+        </span>
+        <span class="font-headline text-headline-sm text-text-primary tracking-tight">SHRINKR</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-xs sm:gap-sm">
+        <a href="#home" data-nav="home" aria-current="page" class="nav-link inline-flex items-center px-sm sm:px-md py-2.5 rounded border text-label-md font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+          Home
+        </a>
+        <a href="#my-links" data-nav="my-links" class="nav-link inline-flex items-center gap-xs px-sm sm:px-md py-2.5 rounded border border-transparent text-label-md font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+          <span>My Links</span>
+          <span id="nav-links-badge" class="hidden sm:inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-sm bg-surface-elevated border border-border font-mono text-mono-sm text-primary tabular-nums">0</span>
+        </a>
+        <a href="#link-pulse" data-nav="link-pulse" class="nav-link inline-flex items-center gap-xs px-sm sm:px-md py-2.5 rounded border border-transparent text-label-md font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-base text-primary hidden sm:inline-block" aria-hidden="true">monitoring</span>
+          <span>Link Pulse</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 w-full">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <div id="view-home" class="view-panel is-active hero-spotlight">
+      <canvas id="hero-particles" class="hero-particle-canvas" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-5xl w-full mx-auto px-md md:px-lg py-xl md:py-2xl flex flex-col gap-2xl">
+
+        <!-- Hero Section -->
+        <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-lg reveal-up">
+            <div class="flex flex-col gap-sm">
+              <div class="inline-flex items-center gap-sm self-start px-sm py-xs rounded-sm bg-surface border border-border">
+                <span class="w-2 h-2 rounded-full bg-success status-dot-pulse" aria-hidden="true"></span>
+                <span class="font-mono text-mono-sm text-primary uppercase tracking-wider">Link Compression Engine</span>
+              </div>
+
+              <h1 id="hero-heading" class="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
+                Long links, made small.
+              </h1>
+
+              <p class="font-headline text-headline-sm md:text-headline-md text-text-secondary max-w-xl min-h-8 flex items-center" aria-label="Paste any URL, shrink it in one click, and track every visit.">
+                <span id="hero-typewriter-text" aria-hidden="true">Paste any URL</span><span class="typewriter-caret inline-block w-0.5 h-6 bg-primary ml-1 shrink-0" aria-hidden="true"></span>
+              </p>
+            </div>
+
+            <!-- Interactive URL Compression Form -->
+            <form id="home-shrink-form" action="javascript:void(0)" method="post" novalidate class="shrink-form-shell rounded-md bg-surface border border-border p-sm flex flex-col gap-sm shadow-sm reveal-up reveal-delay-1">
+              <div class="px-sm pt-xs pb-sm border-b border-border flex flex-wrap items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Destination URL</span>
+                <span id="home-telemetry" class="font-mono text-mono-sm text-primary tabular-nums">Paste a link to estimate savings</span>
+              </div>
+
+              <!-- Live Compression Bar -->
+              <div class="px-sm" aria-hidden="true">
+                <div class="h-1 w-full rounded-full bg-surface-muted overflow-hidden">
+                  <div id="home-compression-bar" class="compression-beam h-full rounded-full bg-primary transition-all duration-300 ease-out" style="width: 18%;"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch gap-sm">
+                <label for="home-url-input" class="sr-only">Destination URL</label>
+                <div class="relative flex-1 flex items-center">
+                  <span class="material-symbols-outlined absolute left-md text-text-secondary text-lg pointer-events-none" aria-hidden="true">link</span>
+                  <input id="home-url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" aria-describedby="home-url-error" placeholder="https://example.com/your/very/long/page" class="w-full pl-11 pr-md py-3 rounded bg-surface-muted border border-border font-mono text-mono-md text-text-primary placeholder:text-text-secondary/60 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change ease-state-change">
+                </div>
+                <button id="home-shrink-btn" type="submit" class="btn-shimmer inline-flex items-center justify-center gap-sm px-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-state-change ease-state-change shrink-0 active:scale-[0.98]">
+                  <span id="home-shrink-spinner" hidden class="material-symbols-outlined text-lg animate-spin" aria-hidden="true">progress_activity</span>
+                  <span id="home-shrink-label" class="font-label text-label-lg">Shrink it</span>
+                </button>
+              </div>
+
+              <p id="home-url-error" role="alert" aria-live="polite" hidden class="px-sm pb-xs flex items-start gap-xs font-body text-body-sm text-error">
+                <span class="material-symbols-outlined text-base shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <span id="home-url-error-text">Enter a valid link, like https://example.com/page</span>
+              </p>
+
+              <!-- Quick-try Sample Chips -->
+              <div class="px-sm pt-xs pb-xs flex flex-wrap items-center gap-xs">
+                <span class="font-label text-label-sm text-text-secondary mr-xs">Try:</span>
+                <button type="button" data-sample-url="https://docs.stripe.com/api/checkout/sessions/create?expand[]=line_items&locale=en-US" class="px-sm py-1 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary hover:text-primary hover:border-primary/50 transition-colors duration-state-change">stripe.com</button>
+                <button type="button" data-sample-url="https://github.com/vercel/next.js" class="px-sm py-1 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary hover:text-primary hover:border-primary/50 transition-colors duration-state-change">github.com</button>
+                <button type="button" data-sample-url="https://developer.mozilla.org/en-US/docs/Web/API/URL" class="px-sm py-1 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary hover:text-primary hover:border-primary/50 transition-colors duration-state-change">mdn.dev</button>
+              </div>
+            </form>
+
+            <!-- Live Stats Strip -->
+            <div class="grid grid-cols-3 gap-sm sm:gap-md reveal-up reveal-delay-2">
+              <div class="rounded bg-surface/80 border border-border px-md py-sm flex flex-col">
+                <span class="font-label text-label-sm text-text-secondary">Your links</span>
+                <span id="home-stat-links" class="font-headline text-headline-sm text-text-primary tabular-nums">0</span>
+              </div>
+              <div class="rounded bg-surface/80 border border-border px-md py-sm flex flex-col">
+                <span class="font-label text-label-sm text-text-secondary">Total clicks</span>
+                <span id="home-stat-clicks" class="font-headline text-headline-sm text-primary tabular-nums">0</span>
+              </div>
+              <div class="rounded bg-surface/80 border border-border px-md py-sm flex flex-col">
+                <span class="font-label text-label-sm text-text-secondary">Avg. saved</span>
+                <span id="home-stat-saved" class="font-headline text-headline-sm text-success tabular-nums">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic 3D Studio Visual -->
+          <div class="lg:col-span-5 hero-3d-stage reveal-up reveal-delay-2">
+            <div class="hero-3d-aura" aria-hidden="true"></div>
+            <div id="hero-3d-frame" class="hero-3d-frame rounded-md overflow-hidden bg-surface-muted">
+              <img src="/assets/hero-illustration.png" alt="3D studio render of a long URL compressing through a glowing sapphire aperture ring into a short link" class="w-full h-64 sm:h-72 object-cover block select-none">
+              <div class="hero-3d-glare" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating Telemetry Badges -->
+            <div class="float-badge-a hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded bg-surface/95 border border-border shadow-md absolute -top-3 -left-3 pointer-events-none">
+              <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span id="hero-short-preview" class="font-mono text-mono-sm text-primary">ready</span>
+            </div>
+            <div class="float-badge-b hidden sm:inline-flex items-center gap-xs px-sm py-xs rounded bg-success-container/95 border border-success/40 shadow-md absolute -bottom-3 -right-2 pointer-events-none">
+              <span class="material-symbols-outlined text-sm text-success" aria-hidden="true">bolt</span>
+              <span id="hero-saved-preview" class="font-mono text-mono-sm text-success tabular-nums">real redirects</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Links Section -->
+        <section aria-labelledby="recent-links-heading" class="w-full flex flex-col gap-md reveal-up reveal-delay-3">
+          <div class="flex items-center justify-between gap-sm">
+            <h2 id="recent-links-heading" class="font-headline text-headline-sm text-text-primary">
+              Recent links
+            </h2>
+            <a href="#my-links" data-nav="my-links" class="inline-flex items-center gap-xs px-sm py-sm rounded text-primary hover:text-primary-hover font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span>View all in My Links</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div id="recent-loading" class="rounded-md bg-surface border border-border divide-y divide-border" hidden aria-busy="true" aria-label="Loading recent links">
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="h-4 w-32 rounded-sm bg-surface-elevated animate-pulse"></div>
+              <div class="h-4 w-48 rounded-sm bg-surface-elevated animate-pulse hidden md:block"></div>
+              <div class="h-4 w-12 rounded-sm bg-surface-elevated animate-pulse"></div>
+            </div>
+            <div class="px-lg py-md flex items-center justify-between gap-md">
+              <div class="h-4 w-28 rounded-sm bg-surface-elevated animate-pulse"></div>
+              <div class="h-4 w-40 rounded-sm bg-surface-elevated animate-pulse hidden md:block"></div>
+              <div class="h-4 w-12 rounded-sm bg-surface-elevated animate-pulse"></div>
+            </div>
+          </div>
+
+          <div id="recent-table-wrap" class="w-full overflow-x-auto rounded-md bg-surface border border-border" hidden>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-muted border-b border-border">
+                <tr>
+                  <th scope="col" class="px-md md:px-lg py-md text-text-secondary">
+                    <span class="font-label text-label-sm uppercase tracking-wider">Short link</span>
+                  </th>
+                  <th scope="col" class="px-md md:px-lg py-md text-text-secondary hidden md:table-cell">
+                    <span class="font-label text-label-sm uppercase tracking-wider">Original URL</span>
+                  </th>
+                  <th scope="col" class="px-md md:px-lg py-md text-text-secondary text-right">
+                    <span class="font-label text-label-sm uppercase tracking-wider">Clicks</span>
+                  </th>
+                  <th scope="col" class="px-md md:px-lg py-md text-text-secondary text-right">
+                    <span class="font-label text-label-sm uppercase tracking-wider">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="recent-links-body" class="divide-y divide-border"></tbody>
+            </table>
+          </div>
+
+          <div id="recent-empty" class="rounded-md bg-surface border border-border p-xl flex flex-col sm:flex-row items-center justify-center gap-lg text-center sm:text-left">
+            <img src="/assets/empty-state-illustration.png" alt="Minimalist matte navy geometric link ring" class="w-20 h-20 rounded-md border border-border object-cover shrink-0">
+            <div class="flex flex-col gap-xs">
+              <h3 class="font-headline text-headline-sm text-text-primary">No links yet</h3>
+              <p class="font-body text-body-md text-text-secondary">Shorten your first URL above to start tracking real clicks.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works -->
+        <section aria-labelledby="how-it-works-heading" class="w-full pt-lg border-t border-border reveal-up reveal-delay-4">
+          <h2 id="how-it-works-heading" class="sr-only">How it works</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md lg:gap-lg">
+            <div class="step-card rounded-md bg-surface/50 border border-border p-lg flex flex-col gap-sm">
+              <div class="flex items-center gap-sm text-primary">
+                <span class="w-9 h-9 rounded bg-surface-elevated border border-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">content_paste</span>
+                </span>
+                <h3 class="font-headline text-headline-sm text-text-primary">1. Paste</h3>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Drop any web address into the bar above — we validate format and DNS automatically.
+              </p>
+            </div>
+
+            <div class="step-card rounded-md bg-surface/50 border border-border p-lg flex flex-col gap-sm">
+              <div class="flex items-center gap-sm text-primary">
+                <span class="w-9 h-9 rounded bg-surface-elevated border border-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">compress</span>
+                </span>
+                <h3 class="font-headline text-headline-sm text-text-primary">2. Shrink</h3>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Generate a unique, persistent short URL backed by SQLite that works for everyone.
+              </p>
+            </div>
+
+            <div class="step-card rounded-md bg-surface/50 border border-border p-lg flex flex-col gap-sm">
+              <div class="flex items-center gap-sm text-primary">
+                <span class="w-9 h-9 rounded bg-surface-elevated border border-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">monitoring</span>
+                </span>
+                <h3 class="font-headline text-headline-sm text-text-primary">3. Pulse</h3>
+              </div>
+              <p class="font-body text-body-md text-text-secondary text-pretty">
+                Watch real redirects appear in 3D inside Link Pulse with zero IP or personal data stored.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== 2. RESULT STATE VIEW ==================== -->
+    <div id="view-result" class="view-panel" hidden>
+      <div class="max-w-5xl w-full mx-auto px-md md:px-lg py-2xl flex flex-col items-center justify-center min-h-[calc(100vh-12rem)]">
+        <section aria-labelledby="result-heading" class="max-w-3xl w-full rounded-md bg-surface border border-border overflow-hidden shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="md:col-span-4 bg-surface-muted border-b md:border-b-0 md:border-r border-border flex flex-col justify-between">
+              <img src="/assets/hero-illustration.png" alt="Precision geometric aperture compressing a long URL into a compact short link" class="w-full h-48 object-cover">
+              <div class="p-lg flex flex-col gap-xs border-t border-border">
+                <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Reduction</span>
+                <span id="result-reduction-pct" class="font-headline text-headline-md text-success tabular-nums">-0%</span>
+                <span id="result-char-delta" class="font-mono text-mono-sm text-text-secondary tabular-nums">0 chars &rarr; 0 chars</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-8 p-lg md:p-xl flex flex-col justify-between gap-lg">
+              <div class="flex flex-col gap-md">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container border border-success/40 text-on-success-container">
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-sm">Link compressed</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-text-secondary">Saved to database</span>
+                </div>
+
+                <h1 id="result-heading" class="font-headline text-headline-md md:text-headline-lg text-text-primary">
+                  Your short link is ready.
+                </h1>
+
+                <div class="flex flex-col gap-sm">
+                  <div class="rounded bg-surface-muted border border-border p-md flex flex-col gap-xs">
+                    <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Original URL</span>
+                    <p id="result-original-url" class="font-mono text-mono-sm text-text-secondary break-all">—</p>
+                  </div>
+
+                  <div class="rounded bg-surface-elevated border border-primary/50 p-md md:p-lg flex flex-wrap items-center justify-between gap-md">
+                    <div class="flex flex-col gap-xs min-w-0">
+                      <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Short link</span>
+                      <span id="result-short-url" class="font-mono text-headline-sm md:text-headline-md text-primary select-all break-all">—</span>
+                    </div>
+                    <span id="result-copied-pill" hidden class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-success-container border border-success/40 text-on-success-container">
+                      <span class="material-symbols-outlined text-base" aria-hidden="true">check</span>
+                      <span class="font-label text-label-sm">Copied!</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <button id="result-copy-btn" type="button" class="btn-shimmer flex-1 min-w-[160px] inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                  <span class="font-label text-label-lg">Copy short link</span>
+                </button>
+
+                <a id="result-open-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-sm px-md py-3 rounded bg-surface-muted border border-border text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                  <span class="font-label text-label-lg">Test redirect</span>
+                </a>
+
+                <a href="#home" data-nav="home" class="inline-flex items-center justify-center gap-sm px-md py-3 rounded bg-surface border border-border text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg">Shrink another</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== 3. MY LINKS VIEW ==================== -->
+    <div id="view-my-links" class="view-panel" hidden>
+      <div class="max-w-5xl w-full mx-auto px-md md:px-lg py-xl md:py-2xl flex flex-col gap-lg">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg border-b border-border pb-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="inline-flex items-center gap-sm self-start">
+              <span class="w-2 h-2 rounded-full bg-success live-pulse-ring" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-success uppercase tracking-wider">Real-time</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-text-primary">My Links</h1>
+            <p class="font-body text-body-md text-text-secondary">Only links created in this browser appear here. Short links work for everyone.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm md:gap-md">
+            <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+              <span class="font-label text-label-sm text-text-secondary">Links</span>
+              <span id="mylinks-count" class="font-headline text-headline-sm text-text-primary tabular-nums">0</span>
+            </div>
+            <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+              <span class="font-label text-label-sm text-text-secondary">Total clicks</span>
+              <span id="mylinks-clicks" class="font-headline text-headline-sm text-primary tabular-nums">0</span>
+            </div>
+            <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+              <span class="font-label text-label-sm text-text-secondary">Avg. saved</span>
+              <span id="mylinks-saved" class="font-headline text-headline-sm text-success tabular-nums">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="mylinks-error" role="alert" hidden class="flex flex-col sm:flex-row sm:items-center justify-between gap-md p-md rounded-md bg-error-container border border-error text-on-error-container">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-lg shrink-0" aria-hidden="true">cloud_off</span>
+            <span id="mylinks-error-text" class="font-body text-body-md">Unable to load your links.</span>
+          </div>
+          <button id="mylinks-retry-btn" type="button" class="inline-flex items-center justify-center px-md py-2 rounded bg-surface border border-border text-text-primary hover:bg-surface-elevated font-label text-label-md shrink-0">
+            Retry
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <label class="relative flex items-center w-full sm:max-w-md">
+            <span class="sr-only">Search links</span>
+            <span class="material-symbols-outlined absolute left-md text-text-secondary text-lg pointer-events-none" aria-hidden="true">search</span>
+            <input id="mylinks-search" type="search" placeholder="Search short code or original URL..." class="w-full pl-11 pr-md py-3 rounded bg-surface border border-border font-body text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <div class="flex items-center gap-sm">
+            <span class="font-label text-label-sm text-text-secondary">Sort by</span>
+            <button id="sort-date-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-md py-3 rounded bg-surface-elevated border border-primary/50 text-text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">calendar_today</span>
+              <span>Date</span>
+              <span id="sort-date-dir" class="material-symbols-outlined text-sm text-primary" aria-hidden="true">arrow_downward</span>
+            </button>
+            <button id="sort-clicks-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-3 rounded bg-surface border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">bar_chart</span>
+              <span>Clicks</span>
+              <span id="sort-clicks-dir" class="material-symbols-outlined text-sm hidden" aria-hidden="true">arrow_downward</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="mylinks-table-wrap" class="w-full overflow-x-auto rounded-md bg-surface border border-border" hidden>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-border">
+              <tr>
+                <th scope="col" class="px-md md:px-lg py-md text-text-secondary">
+                  <span class="font-label text-label-sm uppercase tracking-wider">Short link</span>
+                </th>
+                <th scope="col" class="px-md md:px-lg py-md text-text-secondary hidden lg:table-cell">
+                  <span class="font-label text-label-sm uppercase tracking-wider">Original URL</span>
+                </th>
+                <th scope="col" class="px-md md:px-lg py-md text-text-secondary hidden sm:table-cell">
+                  <button id="th-sort-date" type="button" class="font-label text-label-sm uppercase tracking-wider inline-flex items-center gap-xs text-text-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span>Created</span>
+                    <span id="th-sort-date-icon" class="material-symbols-outlined text-base text-primary" aria-hidden="true">arrow_downward</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-md md:px-lg py-md text-text-secondary text-right">
+                  <button id="th-sort-clicks" type="button" class="font-label text-label-sm uppercase tracking-wider inline-flex items-center justify-end gap-xs hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                    <span>Clicks</span>
+                    <span id="th-sort-clicks-icon" class="material-symbols-outlined text-base text-primary hidden" aria-hidden="true">arrow_downward</span>
+                  </button>
+                </th>
+                <th scope="col" class="px-md md:px-lg py-md text-text-secondary text-right">
+                  <span class="font-label text-label-sm uppercase tracking-wider">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="mylinks-body" class="divide-y divide-border"></tbody>
+          </table>
+        </div>
+
+        <div id="mylinks-empty" hidden class="rounded-md bg-surface border border-border p-2xl flex flex-col items-center justify-center text-center gap-md">
+          <img src="/assets/empty-state-illustration.png" alt="Minimalist matte navy geometric link ring" class="w-24 h-24 rounded-md border border-border object-cover">
+          <div class="flex flex-col gap-xs">
+            <h2 id="mylinks-empty-title" class="font-headline text-headline-sm text-text-primary">No links yet</h2>
+            <p id="mylinks-empty-desc" class="font-body text-body-md text-text-secondary">Shorten your first URL to see it tracked here.</p>
+          </div>
+          <a href="#home" data-nav="home" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            Create short link
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== 4. LINK PULSE (WAVE ANALYTICS) VIEW ==================== -->
+    <div id="view-link-pulse" class="view-panel" hidden>
+      <div class="max-w-5xl w-full mx-auto px-md md:px-lg py-xl md:py-2xl flex flex-col gap-lg">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-border pb-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="inline-flex items-center gap-sm self-start">
+              <span class="w-2 h-2 rounded-full bg-success live-pulse-ring" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm text-success uppercase tracking-wider">Live Analytics</span>
+              <span id="pulse-updated-at" class="font-mono text-mono-sm text-text-secondary">Refreshes every 5s</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-text-primary">Link Pulse</h1>
+            <p class="font-body text-body-md text-text-secondary">Real clicks over time by location. IP addresses are discarded right after lookup.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-sm">
+            <label for="pulse-link-select" class="sr-only">Filter by link</label>
+            <select id="pulse-link-select" class="px-md py-2 rounded bg-surface border border-border font-mono text-mono-sm text-text-primary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30">
+              <option value="">All links</option>
+            </select>
+
+            <div role="group" aria-label="Time range filter" class="inline-flex items-center p-1 rounded bg-surface border border-border gap-1">
+              <button type="button" data-pulse-range="24h" aria-pressed="false" class="pulse-range-btn px-md py-2 rounded font-mono text-mono-sm text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">24h</button>
+              <button type="button" data-pulse-range="7d" aria-pressed="true" class="pulse-range-btn px-md py-2 rounded font-mono text-mono-sm bg-surface-elevated border border-primary/50 text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">7d</button>
+              <button type="button" data-pulse-range="30d" aria-pressed="false" class="pulse-range-btn px-md py-2 rounded font-mono text-mono-sm text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors">30d</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Removable Selected Link Chip -->
+        <div id="pulse-filter-chip-wrap" hidden class="flex items-center gap-sm">
+          <span class="font-label text-label-sm text-text-secondary">Filtered link:</span>
+          <span class="inline-flex items-center gap-xs px-sm py-1 rounded bg-surface-elevated border border-primary/50 font-mono text-mono-sm text-primary">
+            <span id="pulse-filter-chip-label">/code</span>
+            <button id="pulse-filter-chip-clear" type="button" aria-label="Clear link filter" class="inline-flex items-center justify-center w-5 h-5 rounded hover:bg-surface text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">close</span>
+            </button>
+          </span>
+        </div>
+
+        <!-- Layered Wave Chart Panel -->
+        <section aria-labelledby="pulse-chart-heading" class="rounded-md bg-surface border border-border p-md md:p-lg flex flex-col gap-md">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 id="pulse-chart-heading" class="font-headline text-headline-sm text-text-primary">Clicks by location</h2>
+              <p class="font-body text-body-sm text-text-secondary">Top 5 locations plus Other. Hover or tap for exact counts.</p>
+            </div>
+            <span id="pulse-sync-status" class="px-sm py-1 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-success">Live</span>
+          </div>
+
+          <div id="pulse-wave-wrap" class="relative">
+            <div id="pulse-wave-stage" class="pulse-stage border border-border" role="img" aria-label="Layered area wave chart of clicks over time by location">
+              <div id="pulse-tooltip" class="pulse-tooltip" hidden></div>
+            </div>
+
+            <!-- Clean Empty State Overlay -->
+            <div id="pulse-empty-state" hidden class="absolute inset-0 rounded-[10px] bg-surface-muted/95 border border-border flex flex-col items-center justify-center text-center p-lg gap-sm">
+              <span class="w-12 h-12 rounded-md bg-surface border border-border flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">waves</span>
+              </span>
+              <h3 class="font-headline text-headline-sm text-text-primary">No clicks recorded yet</h3>
+              <p class="font-body text-body-sm text-text-secondary max-w-sm">Share a short link or open one to watch real location waves appear here.</p>
+            </div>
+          </div>
+
+          <div id="pulse-legend" class="flex flex-wrap items-center gap-sm pt-xs"></div>
+        </section>
+
+        <!-- Below the Chart: 3 Stat Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="rounded-md bg-surface border border-border p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Short links created</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="pulse-stat-links" class="font-headline text-headline-lg text-text-primary tabular-nums">0</span>
+              <span id="pulse-delta-links" class="px-sm py-0.5 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary tabular-nums">0%</span>
+            </div>
+            <span class="font-mono text-mono-sm text-text-secondary">vs. previous period</span>
+          </div>
+
+          <div class="rounded-md bg-surface border border-border p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Human clicks</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="pulse-stat-human" class="font-headline text-headline-lg text-primary tabular-nums">0</span>
+              <span id="pulse-delta-human" class="px-sm py-0.5 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary tabular-nums">0%</span>
+            </div>
+            <span class="font-mono text-mono-sm text-text-secondary">Known bots excluded</span>
+          </div>
+
+          <div class="rounded-md bg-surface border border-border p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary uppercase tracking-wider">Total clicks</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span id="pulse-stat-total" class="font-headline text-headline-lg text-success tabular-nums">0</span>
+              <span id="pulse-delta-total" class="px-sm py-0.5 rounded-sm bg-surface-muted border border-border font-mono text-mono-sm text-text-secondary tabular-nums">0%</span>
+            </div>
+            <span class="font-mono text-mono-sm text-text-secondary">All redirects recorded</span>
+          </div>
+        </div>
+
+        <!-- Animated Donut Chart: Clicks by Device -->
+        <section aria-labelledby="pulse-dev-heading" class="rounded-md bg-surface border border-border p-lg flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-lg text-primary" aria-hidden="true">devices</span>
+            <h2 id="pulse-dev-heading" class="font-headline text-headline-sm text-text-primary">Clicks by device</h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-xl">
+            <canvas id="pulse-donut-canvas" class="shrink-0" width="180" height="180" role="img" aria-label="Donut chart of clicks by device type"></canvas>
+            <div id="pulse-device-legend" class="w-full flex-1 flex flex-col gap-md"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== 5. LINK NOT FOUND (404) VIEW ==================== -->
+    <div id="view-not-found" class="view-panel" hidden>
+      <div class="max-w-5xl w-full mx-auto px-md md:px-lg py-2xl flex flex-col items-center justify-center min-h-[calc(100vh-12rem)]">
+        <section aria-labelledby="not-found-heading" class="max-w-lg w-full text-center flex flex-col items-center gap-lg">
+          <img src="/assets/not-found-illustration.png" alt="Disconnected matte navy optical prism with coral indicator dot" class="w-40 h-40 rounded-md border border-border object-cover shadow-sm">
+
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded bg-error-container border border-error/40 text-on-error-container font-mono text-mono-md">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">link_off</span>
+            <span id="not-found-code">/unknown</span>
+          </span>
+
+          <div class="flex flex-col gap-sm">
+            <h1 id="not-found-heading" class="font-display text-display-lg-mobile md:text-display-lg text-text-primary text-balance">
+              404 — Link not found
+            </h1>
+            <p class="font-body text-body-lg text-text-secondary text-pretty">
+              This short link does not exist or may have been removed. Double-check the short code or head back to create a new link.
+            </p>
+          </div>
+
+          <a href="#home" data-nav="home" class="btn-shimmer inline-flex items-center justify-center gap-sm px-xl py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-lg">Back to Home</span>
+          </a>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-border bg-background">
+    <div class="max-w-5xl mx-auto px-md md:px-lg py-lg flex flex-col sm:flex-row items-center justify-between gap-sm text-text-secondary">
+      <div class="inline-flex items-center gap-sm">
+        <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">compress</span>
+        <span class="font-headline text-label-md text-text-primary">SHRINKR</span>
+        <span class="font-body text-body-sm">&mdash; Calm, developer-grade URL shortening.</span>
+      </div>
+      <div class="flex items-center gap-md font-label text-label-sm">
+        <a href="#home" data-nav="home" class="hover:text-text-primary transition-colors">Home</a>
+        <a href="#my-links" data-nav="my-links" class="hover:text-text-primary transition-colors">My Links</a>
+        <a href="#link-pulse" data-nav="link-pulse" class="hover:text-text-primary transition-colors">Link Pulse</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="toast-notice fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-sm px-md py-sm rounded-md bg-surface-elevated border border-primary/40 text-text-primary shadow-lg font-label text-label-md">
+    <span class="material-symbols-outlined text-base text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-text">Copied to clipboard</span>
+  </div>
+
+  <script src="/link-pulse.js?v=4"></script>
+  <script src="/app.js?v=4"></script>
+</body>
+</html>

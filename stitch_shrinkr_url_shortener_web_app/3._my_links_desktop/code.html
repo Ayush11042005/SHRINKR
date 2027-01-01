@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHRINKR — My Links</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0A0F1C',
+        'on-background': '#F1F5F9',
+        'surface': '#121A2B',
+        'on-surface': '#F1F5F9',
+        'surface-elevated': '#182338',
+        'on-surface-elevated': '#F1F5F9',
+        'surface-muted': '#0F1625',
+        'on-surface-muted': '#94A3B8',
+        'border': '#24304A',
+        'primary': '#7FB2F0',
+        'on-primary': '#0A0F1C',
+        'primary-hover': '#A0C9FF',
+        'on-primary-hover': '#0A0F1C',
+        'success': '#4ADE80',
+        'on-success': '#0A0F1C',
+        'success-container': '#0E2B1F',
+        'on-success-container': '#4ADE80',
+        'error': '#F87171',
+        'on-error': '#0A0F1C',
+        'error-container': '#2C1219',
+        'on-error-container': '#F87171',
+        'text-primary': '#F1F5F9',
+        'text-secondary': '#94A3B8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.48px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.24px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.09px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-lg': ['16px', { lineHeight: '24px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body min-h-[1024px] flex flex-col antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="border-b border-border bg-background">
+    <div class="max-w-5xl mx-auto px-lg h-16 flex items-center justify-between">
+      <a href="#" class="inline-flex items-center gap-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+        <span class="w-8 h-8 rounded bg-surface border border-border flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">compress</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary tracking-tight">SHRINKR</span>
+      </a>
+      <nav aria-label="Primary navigation" class="flex items-center gap-sm">
+        <a href="#" class="inline-flex items-center px-md py-3 rounded text-text-secondary hover:text-text-primary hover:bg-surface/60 font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+        </a>
+        <a href="#" aria-current="page" class="inline-flex items-center px-md py-3 rounded bg-surface border border-border text-text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md">My Links</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-lg py-2xl flex flex-col gap-lg">
+
+    <div class="flex items-end justify-between gap-lg border-b border-border pb-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-text-primary">My Links</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">All shortened URLs and their total click counts.</p>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Links</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-text-primary tabular-nums">8</span>
+        </div>
+        <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Total clicks</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">8,486</span>
+        </div>
+        <div class="px-md py-sm rounded bg-surface border border-border flex items-baseline gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Avg. saved</span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-success tabular-nums">76%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="relative flex items-center w-full max-w-md">
+        <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search links</span>
+        <span class="material-symbols-outlined absolute left-md text-text-secondary text-lg pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search short code or original URL..." class="w-full pl-11 pr-md py-3 rounded bg-surface border border-border font-body text-body-md text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition-colors duration-state-change ease-state-change">
+      </label>
+
+      <div class="flex items-center gap-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Sort by</span>
+        <button type="button" aria-pressed="true" class="inline-flex items-center gap-xs px-md py-3 rounded bg-surface-elevated border border-primary/50 text-text-primary font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Date</span>
+        </button>
+        <button type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-md py-3 rounded bg-surface border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated font-label text-label-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">bar_chart</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Clicks</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- COMPONENT: table-interactive -->
+    <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md bg-surface border border-border">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-muted border-b border-border">
+          <tr>
+            <th scope="col" class="px-lg py-md text-text-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Short link</span>
+            </th>
+            <th scope="col" class="px-lg py-md text-text-secondary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Original URL</span>
+            </th>
+            <th scope="col" aria-sort="descending" class="px-lg py-md text-text-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider inline-flex items-center gap-xs">
+                Created
+                <span class="material-symbols-outlined text-base text-primary" aria-hidden="true">arrow_downward</span>
+              </span>
+            </th>
+            <th scope="col" aria-sort="none" class="px-lg py-md text-text-secondary text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Clicks</span>
+            </th>
+            <th scope="col" class="px-lg py-md text-text-secondary text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Actions</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">S</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/Ab3xK9</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://docs.stripe.com/api/checkout/sessions/create?expand[]=line_items</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Jan 1, 2027</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">2,840</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-full bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/Ab3xK9" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">G</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/k9P2mQ</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://github.com/vercel/next.js/releases/tag/v15.1.0</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 30, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">1,428</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-1/2 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/k9P2mQ" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">F</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/r4T8wZ</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://www.figma.com/design/9xK2mP7q/Design-System-v3-Tokens?node-id=104</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 28, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">614</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-1/4 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/r4T8wZ" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">L</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/m7N3vC</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://linear.app/changelog/2026-12-18-cycle-velocity-reports</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 24, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">1,912</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-2/3 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/m7N3vC" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">T</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/p2Q5yH</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://tailwindcss.com/docs/customizing-colors#using-css-variables</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 21, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">945</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-1/3 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/p2Q5yH" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">Y</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/w8L4jD</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://youtube.com/watch?v=dQw4w9WgXcQ&amp;t=42s</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 18, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">482</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-1/5 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/w8L4jD" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">N</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/c6F9bN</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://notion.so/engineering/Q1-2027-Architecture-RFC-284910</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 15, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">219</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-1/6 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/c6F9bN" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+          <tr class="hover:bg-surface-elevated transition-colors duration-state-change ease-state-change">
+            <td class="px-lg py-md whitespace-nowrap">
+              <div class="inline-flex items-center gap-sm">
+                <span class="w-7 h-7 rounded-sm bg-surface-elevated border border-border flex items-center justify-center font-mono text-mono-sm text-text-primary">M</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">shrinkr.link/t3Z1xM</span>
+              </div>
+            </td>
+            <td class="px-lg py-md max-w-xs truncate text-text-secondary">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText</span>
+            </td>
+            <td class="px-lg py-md text-text-secondary whitespace-nowrap">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Dec 12, 2026</span>
+            </td>
+            <td class="px-lg py-md text-right tabular-nums whitespace-nowrap">
+              <div class="inline-flex flex-col items-end gap-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-text-primary">46</span>
+                <span class="w-16 h-1 rounded-full bg-surface-muted overflow-hidden"><span class="block h-full w-2 bg-primary"></span></span>
+              </div>
+            </td>
+            <td class="px-lg py-md text-right whitespace-nowrap">
+              <div class="inline-flex items-center justify-end gap-sm">
+                <button type="button" aria-label="Copy shrinkr.link/t3Z1xM" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">content_copy</span>
+                </button>
+                <a href="#" aria-label="Open original URL" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-muted border border-border text-text-secondary hover:text-text-primary hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      var searchInput = document.querySelector('input[type="search"]');
+      var tbody = document.querySelector('tbody');
+      var rows = tbody ? Array.prototype.slice.call(tbody.querySelectorAll('tr')) : [];
+      var sortButtons = document.querySelectorAll('button[aria-pressed]');
+      var dateBtn = sortButtons[0];
+      var clicksBtn = sortButtons[1];
+      var linksCountEl = document.querySelector('.tabular-nums');
+
+      function parseClicks(tr) {
+        var el = tr.querySelector('td:nth-child(4) span.font-mono');
+        return el ? parseInt(el.textContent.replace(/,/g, ''), 10) || 0 : 0;
+      }
+
+      function parseDate(tr) {
+        var el = tr.querySelector('td:nth-child(3) span');
+        return el ? Date.parse(el.textContent) || 0 : 0;
+      }
+
+      function setSortActive(activeBtn, inactiveBtn) {
+        activeBtn.setAttribute('aria-pressed', 'true');
+        activeBtn.classList.remove('bg-surface', 'border-border', 'text-text-secondary');
+        activeBtn.classList.add('bg-surface-elevated', 'border-primary/50', 'text-text-primary');
+        var activeIcon = activeBtn.querySelector('.material-symbols-outlined');
+        if (activeIcon) activeIcon.classList.add('text-primary');
+
+        inactiveBtn.setAttribute('aria-pressed', 'false');
+        inactiveBtn.classList.remove('bg-surface-elevated', 'border-primary/50', 'text-text-primary');
+        inactiveBtn.classList.add('bg-surface', 'border-border', 'text-text-secondary');
+        var inactiveIcon = inactiveBtn.querySelector('.material-symbols-outlined');
+        if (inactiveIcon) inactiveIcon.classList.remove('text-primary');
+      }
+
+      function sortRows(by) {
+        if (!tbody) return;
+        rows.sort(function (a, b) {
+          return by === 'clicks' ? parseClicks(b) - parseClicks(a) : parseDate(b) - parseDate(a);
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      }
+
+      if (dateBtn && clicksBtn) {
+        dateBtn.addEventListener('click', function () {
+          setSortActive(dateBtn, clicksBtn);
+          sortRows('date');
+        });
+        clicksBtn.addEventListener('click', function () {
+          setSortActive(clicksBtn, dateBtn);
+          sortRows('clicks');
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          var visible = 0;
+          rows.forEach(function (tr) {
+            var text = tr.textContent.toLowerCase();
+            var match = !q || text.indexOf(q) !== -1;
+            tr.hidden = !match;
+            if (match) visible++;
+          });
+          if (linksCountEl) linksCountEl.textContent = String(visible);
+        });
+      }
+
+      document.querySelectorAll('tbody button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var row = btn.closest('tr');
+          var shortEl = row ? row.querySelector('td:first-child span.text-primary') : null;
+          var text = shortEl ? shortEl.textContent.trim() : '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (!icon) return;
+          icon.textContent = 'check';
+          btn.classList.add('text-success', 'border-success/40');
+          setTimeout(function () {
+            icon.textContent = 'content_copy';
+            btn.classList.remove('text-success', 'border-success/40');
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "name": "shrinkr",
+  "version": "2.0.0",
+  "description": "SHRINKR — Calm, developer-grade URL shortener with real-time 3D Link Pulse analytics.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/shrinkr.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
