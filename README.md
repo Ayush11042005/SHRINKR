@@ -50,7 +50,7 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 ### 4. Link Pulse
 
 <!-- Add your Link Pulse section screenshot below -->
-![Link Pulse Screenshot](https://github.com/Ayush11042005/SHRINKR/blob/main/Screenshot%202027-01-01%20165315.png?raw=true)
+![Link Pulse Screenshot](https://github.com/Ayush11042005/SHRINKR/blob/main/Screenshot%202027-01-01%20165326.png?raw=true)
 
 *Smooth layered wave area chart showing real clicks over time by location (top 5 + Other), with 24h / 7d / 30d filters, removable link chip, 3 stat cards with deltas, and an animated device donut chart.*
 
