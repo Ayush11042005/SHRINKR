@@ -1,12 +1,14 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.js" },
-    { "source": "/health", "destination": "/api/index.js" },
-    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/index.html", "destination": "/index.html" },
     { "source": "/styles.css", "destination": "/styles.css" },
     { "source": "/app.js", "destination": "/app.js" },
     { "source": "/link-pulse.js", "destination": "/link-pulse.js" },
+    { "source": "/assets/(.*)", "destination": "/assets/$1" },
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/health", "destination": "/api/index.js" },
     { "source": "/([A-Za-z0-9_-]{3,20})", "destination": "/api/index.js" }
   ]
 }
