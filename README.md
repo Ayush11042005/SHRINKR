@@ -18,8 +18,6 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 
 ## Screenshots & Section Previews
 
-> Replace each placeholder path below with your screenshot image (e.g., inside `docs/screenshots/`).
-
 ### 1. Home
 
 <!-- Add your Home section screenshot below -->
