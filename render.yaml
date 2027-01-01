@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: shrinkr
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/shrinkr.db
+      - key: ENABLE_DNS_CHECK
+        value: "true"
+      - key: RATE_LIMIT_MAX
+        value: "20"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      # After the first deploy, set BASE_URL to your Render URL (e.g. https://shrinkr.onrender.com)
+      # or your custom short domain in the Render dashboard.
+    disk:
+      name: shrinkr-data
+      mountPath: /var/data
+      sizeGB: 1
