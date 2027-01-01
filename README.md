@@ -41,7 +41,7 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 ### 3. My Links
 
 <!-- Add your My Links section screenshot below -->
-![My Links Screenshot](https://github.com/Ayush11042005/SHRINKR/blob/main/Screenshot%202027-01-01%20165315.png?raw=true)
+![My Links Screenshot](https://github.com/Ayush11042005/SHRINKR/blob/d22f8ff200920ca2991c18e774d5b194f15c9600/Screenshot%202027-01-01%20171725.png)
 
 *Manageable links table scoped to your browser with live counters, search filter, Date/Clicks sorting, click-share bars, copy, open, and delete controls.*
 
