@@ -23,7 +23,7 @@ A calm, developer-grade URL shortener web app built from the **Stitch** design s
 ### 1. Home
 
 <!-- Add your Home section screenshot below -->
-![Home Screenshot](docs/screenshots/home.png)
+![Home Screenshot]([docs/screenshots/home.png](https://github.com/Ayush11042005/SHRINKR/blob/06e591f5b82522ae0ef203e69cd2c96119669bd9/Screenshot%202027-01-01%20165259.png))
 
 *Hero section with dynamic animations, live URL compression bar, floating 3D aperture visual, recent links table, and 3-step workflow.*
 
