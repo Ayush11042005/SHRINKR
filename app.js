@@ -536,7 +536,8 @@
     currentResult = item;
 
     var fullShort = shortUrlFor(item.code);
-    var sLen = displayShortUrlFor(item.code).length;
+    var displayShort = displayShortUrlFor(item.code);
+    var sLen = displayShort.length;
     var pct = calcSaved(item.url.length);
 
     var pctEl = document.getElementById('result-reduction-pct');
@@ -549,7 +550,7 @@
     if (pctEl) pctEl.textContent = pct > 0 ? '-' + pct + '%' : '0%';
     if (deltaEl) deltaEl.textContent = item.url.length + ' chars \u2192 ' + sLen + ' chars';
     if (origEl) origEl.textContent = item.url;
-    if (shortEl) shortEl.textContent = fullShort;
+    if (shortEl) shortEl.textContent = displayShort;
     if (openEl) openEl.href = fullShort;
     if (pill) pill.hidden = true;
   }
@@ -1024,8 +1025,14 @@
         var data = await res.json().catch(function () { return {}; });
 
         if (!res.ok) {
-          // Keep user's typed text intact and show exact backend error message
-          setInputError(data.error || 'Enter a valid link, like https://example.com/page');
+          // Distinguish real validation errors (400) from missing/unreachable backend (404/5xx)
+          var fallbackMsg =
+            res.status === 404
+              ? 'Backend API (/api/links) is not reachable on this host. Run the Node.js server (npm start).'
+              : res.status >= 500
+              ? 'Server error while shortening this link. Please try again.'
+              : 'Enter a valid link, like https://example.com/page';
+          setInputError(data.error || fallbackMsg);
           input.focus();
           return;
         }
